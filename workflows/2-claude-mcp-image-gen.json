@@ -36,7 +36,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "prompt": "={{ $fromAI('prompt', `图片的详细文字描述`, 'string') }}",
-            "size": "={{ $fromAI('size', `图片尺寸，格式为 宽x高，例如 1280x720。规则：宽和高都必须是 16 的倍数；最长边不超过 3840；长边除以短边不超过 3；总像素在 655360 到 8294400 之间。常用：方图 1024x1024；16:9 横版 1280x720（高清 2560x1440）；9:16 竖版 720x1280（高清 1440x2560）；4:5 用 1024x1280。用户没指定时用 1024x1024，除非要求高清否则用较小尺寸。`, 'string') }}"
+            "size": "={{ $fromAI('size', `图片尺寸，格式为 宽x高，例如 1280x720。规则：宽和高都必须是 16 的倍数；最长边不超过 3840；长边除以短边不超过 3；总像素在 655360 到 8294400 之间。常用：方图 1024x1024；16:9 横版 1280x720（高清 2560x1440）；9:16 竖版 720x1280（高清 1440x2560）；4:5 用 1024x1280。用户没指定时用 1024x1024，除非要求高清否则用较小尺寸。`, 'string') }}",
+            "quality": "={{ $fromAI('quality', `画质：low / medium / high。默认 low，最便宜也最快；用户明确要求高清才用 medium 或 high，会贵很多也更慢。`, 'string') }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -50,6 +51,13 @@
             {
               "id": "size",
               "displayName": "size",
+              "type": "string",
+              "required": false,
+              "display": true
+            },
+            {
+              "id": "quality",
+              "displayName": "quality",
               "type": "string",
               "required": false,
               "display": true

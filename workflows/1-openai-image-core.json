@@ -21,6 +21,10 @@
             {
               "name": "size",
               "type": "string"
+            },
+            {
+              "name": "quality",
+              "type": "string"
             }
           ]
         }
@@ -43,7 +47,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ { model: \"gpt-image-2.6-sunburst\", prompt: $json.prompt, size: $json.size || \"1024x1024\" } }}",
+        "jsonBody": "={{ { model: \"gpt-image-2.6-sunburst\", prompt: $json.prompt, size: $json.size || \"1024x1024\", quality: ['low','medium','high'].includes(String($json.quality || '').toLowerCase()) ? String($json.quality).toLowerCase() : 'low' } }}",
         "options": {
           "timeout": 240000
         }
@@ -78,7 +82,7 @@
             },
             {
               "name": "limit",
-              "value": "31"
+              "value": "180"
             }
           ]
         },

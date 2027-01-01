@@ -21,9 +21,9 @@ It consists of two n8n workflows in the `workflows/` folder:
 - If something fails, ask for the exact error (n8n → Executions shows it) and fix that first.
 
 **Prerequisites**
-- An n8n account with the **MCP Server Trigger** node available.
+- An n8n account with the **MCP Server Trigger** node available. Tell the user the cost before starting: n8n cloud has a 14-day free trial and then a monthly fee (n8n.io/plans); the self-hosted Community Edition is free but needs a server that Claude can reach over https.
 - An OpenAI Platform account with at least USD 5 of credit (platform.openai.com → Billing).
-- A Claude plan that supports custom connectors.
+- A Claude account. The Free plan allows one custom connector.
 
 ### Step 1 — Create the OpenAI keys
 1. platform.openai.com → **API keys** → Create new secret key (starts with `sk-`). Used for image generation.
@@ -38,6 +38,10 @@ Keys are shown only once; the user should save them somewhere safe.
    Name the credential e.g. `OpenAI Admin Costs`.
 
 ### Step 3 — Import workflow 1 (OpenAI Image Core)
+First get the two files. Open each link, then right-click → Save as (keep the `.json` ending):
+- https://raw.githubusercontent.com/Kahyong0214/claude-image-mcp/main/workflows/1-openai-image-core.json
+- https://raw.githubusercontent.com/Kahyong0214/claude-image-mcp/main/workflows/2-claude-mcp-image-gen.json
+
 1. n8n → Create workflow → ⋯ menu → **Import from File** → choose `workflows/1-openai-image-core.json`.
 2. Open node **Generate Image** → select the OpenAI credential.
 3. Open node **Get Costs** → select the Header Auth credential.
@@ -49,13 +53,14 @@ Keys are shown only once; the user should save them somewhere safe.
 ### Step 4 — Import workflow 2 (Claude MCP for Image gen)
 1. Import `workflows/2-claude-mcp-image-gen.json` the same way.
 2. Open node **Generate Image Tool** → in **Workflow**, select `OpenAI Image Core` from the list. If the inputs show a warning, click the refresh icon next to Workflow Inputs.
-3. Save, then **Publish** / activate.
-4. Open node **MCP Server Trigger** → copy the **Production URL**.
+3. **Do not skip:** open node **MCP Server Trigger** → change **Path** to a new random value (for example a UUID from uuidgenerator.net). The Path in this file is public on GitHub, so keeping it would let other people guess the URL.
+4. Save, then **Publish** / activate.
+5. In **MCP Server Trigger**, copy the **Production URL**.
 
 **Explain clearly:** this URL works like a password. Anyone with it can spend the user's OpenAI credit. Never post it, show it in screenshots or videos, or commit it anywhere. To rotate it, change the trigger's Path to a new random value and republish. (Advanced: the trigger also supports Bearer/Header authentication.)
 
 ### Step 5 — Connect Claude
-Claude (web or desktop) → Settings → Connectors → **Add custom connector** → paste the Production URL → save. It then also works in the Claude mobile app.
+Claude (web or desktop) → Customize → Connectors (claude.ai/customize/connectors) → **+ Add** → **Add custom connector** → paste the Production URL → Continue → choose **No sign-in** → Add. It then also works in the Claude mobile app.
 Test in a new chat: "Generate a 16:9 image of a cup of coffee on a wooden table."
 Expected: an image plus four lines (tokens, this cost, cumulative spend, estimated balance).
 
